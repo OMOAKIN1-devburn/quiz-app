@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTY-8" />
+
+    <!-- Makes the website responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Description for search engines and project information -->
+    <meta
+      name="description"
+      content="Quiz Master - A modern interactive quiz application built with HTML, CSS and JavaScript."
+    />
+
+    <title>Quiz Master</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome online version 
+    Used for interface icons instead of emojis.
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    -->
+
+    <!-- Font
+      Awesome
+      local
+      version
+      -
+      offline
+      backup -->
+    <link rel="stylesheet" href="css/all.min.css" />
+  </head>
+
+  <body>
+    <!-- HEADER / NAVIGATION -->
+    <header class="app-header">
+      <div class="header-container">
+        <!-- Quiz application logo/title -->
+        <a href="#" class="logo" aria-label="Quiz Master Home">
+          <i class="fa-solid fa-brain"></i>
+          <span>Quiz Master</span>
+        </a>
+
+        <!-- Theme toggle -->
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN APPLICATION -->
+    <main class="quiz-app">
+      <!-- START SCREEN -->
+      <section class="screen start-screen" id="start-screen">
+        <div class="start-card">
+          <div class="start-icon">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <p class="section-label">Test Yor Knowledge</p>
+
+          <h1>Ready to Challenge Yourself</h1>
+
+          <p class="start-description">
+            Answer a series of multiple-choice questions, test your knowledge
+            and see how well you perform.
+          </p>
+
+          <!-- Quiz information -->
+          <div class="quiz-info">
+            <div class="info-item">
+              <i class="fa-solid fa-list-check"></i>
+              <span id="total-questions">10</span> Questions
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-clock"></i>
+              <span>Multiple Choice</span>
+            </div>
+
+            <div class="info-item">
+              <i class="fa-solid fa-chart-simple"></i>
+              <span>Instant Results</span>
+            </div>
+          </div>
+
+          <!-- Start the quiz -->
+          <button
+            type="button"
+            class="primary-button start-button"
+            id="start-button"
+          >
+            <span>Start Quiz</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- QUIZ SCREEN -->
+      <section class="screen quiz-screen hidden" id="quiz-screen">
+        <div class="quiz-card">
+          <!-- Quiz header information -->
+          <div class="quiz-top">
+            <div class="question-counter">
+              Question
+              <span id="current-question">1</span>
+              of
+              <span id="total-question">10</span>
+            </div>
+
+            <div class="quiz-top-right">
+              <div class="score-display">
+                <i class="fa-solid fa-star"></i>
+                <span id="current-score">0</span>
+              </div>
+
+              <div class="quiz-controls">
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="restart-quiz-btn"
+                  title="Restart Quiz"
+                  aria-label="Restart Quiz"
+                >
+                  <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button
+                  type="button"
+                  class="icon-button"
+                  id="exit-quiz-btn"
+                  title="Exit Quiz"
+                  aria-label="Exit Quiz"
+                >
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress bar -->
+          <div class="progress-container" aria-label="Quiz progress">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+
+          <!-- Question timer -->
+          <div class="question-timer" id="question-timer">
+            <i class="fa-solid fa-clock"></i>
+            <span id="timer">15</span>
+            <span>sec</span>
+          </div>
+
+          <!-- Question -->
+          <div class="question-container">
+            <p class="question-label">Question</p>
+
+            <h2 id="question-text">Question will appear here</h2>
+          </div>
+
+          <!-- JavaScript will dynamically create the answer buttons inside this container. -->
+          <div class="answers-container" id="answers-container"></div>
+
+          <!-- Quiz navigation -->
+          <div class="quiz-navigation">
+            <button
+              type="button"
+              class="primary-button next-button"
+              id="next-button"
+              disabled
+            >
+              <span>Next Question</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section class="screen results-screen hidden" id="results-screen">
+        <div class="results-card">
+          <div class="results-icon">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+
+          <!-- Score History -->
+          <div class="score-history" id="score-history">
+            <p class="score-history-label">Recent Scores</p>
+            <div class="score-history-bars" id="score-history-bars"></div>
+          </div>
+
+          <p class="section-label">Quiz Complete</p>
+
+          <h1>Your Final Score</h1>
+
+          <!-- Final score -->
+          <div class="final-score">
+            <span id="final-score">0</span>
+            <span class="score-divider">/</span>
+            <span id="final-total">10</span>
+          </div>
+
+          <!-- Percentage -->
+          <div class="percentage" id="percentage">0%</div>
+
+          <!-- Performance message -->
+          <p class="performance-message" id="performance-message">
+            Keep practicing!
+          </p>
+
+          <!-- Results summary -->
+          <div class="results-summary">
+            <div class="result-item correct-result">
+              <div class="result-icon-small">
+                <i class="fa-solid fa-check"></i>
+              </div>
+
+              <div>
+                <span class="result-label"> Correct Answers </span>
+
+                <strong id="correct-answers"> 0 </strong>
+              </div>
+            </div>
+
+            <div class="result-item incorrect-result">
+              <div class="result-icon-small">
+                <i class="fa-solid fa-xmark"></i>
+              </div>
+
+              <div>
+                <span class="result-label"> Incorrect Answers </span>
+
+                <strong id="incorrect-answers"> 0 </strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Restart quiz -->
+          <button type="button" class="primary-button" id="restart-button">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Restart Quiz</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- JavaScript file -->
+    <script src="script.js"></script>
+  </body>
+</html>
